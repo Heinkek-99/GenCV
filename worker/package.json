@@ -8,12 +8,14 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "bullmq": "^2.0.0",
-    "ioredis": "^5.3.0",
-    "@prisma/client": "^5.0.0"
+    "bullmq": "^5.66.4",
+    "ioredis": "^5.4.0",
+    "playwright": "^1.39.0",
+    "@prisma/client": "^5.6.0",
+    "aws-sdk": "^2.1420.0"
   },
   "devDependencies": {
     "ts-node": "^10.9.1",
-    "typescript": "^5.0.0"
+    "typescript": "^5.5.0"
   }
 }
