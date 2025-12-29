@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  password   String?
+  createdAt  DateTime @default(now())
+  cvs        CV[]
+}
+
+model CV {
+  id           String   @id @default(cuid())
+  userId       String
+  title        String
+  data         Json     // flexible structured CV data (sections, items)
+  template     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+}
