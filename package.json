@@ -15,11 +15,13 @@
     "dev": "concurrently \"pnpm dev:frontend\" \"pnpm dev:backend\" \"pnpm dev:worker\"",
     "build": "pnpm -w -r build",
     "lint": "pnpm -w -r lint",
-    "test": "pnpm -w -r test",
-    "install-no-fund": "pnpm install --no-fund" 
+    "test": "pnpm -w -r test"
   },
   "devDependencies": {
     "concurrently": "^8.2.0",
     "pnpm": "^8.8.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.2.0"
   }
 }
