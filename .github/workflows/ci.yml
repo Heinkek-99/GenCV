@@ -32,6 +32,8 @@ jobs:
         run: npm install -g pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Add ts-node-dev
+        run: pnpm --filter ./worker add -D ts-node-dev
       - name: Lint
         run: pnpm -w -r -s lint || true
       - name: Typecheck

@@ -8,6 +8,7 @@ pnpm-lock.yaml
 .env.local
 .env.*.local
 .env.example
+.env.*.example
 
 # Build
 /dist

@@ -3,8 +3,8 @@ import { CvService } from './cv.service';
 import { QueueService } from '../queue/queue.service';
 
 class CreateCvDto {
-  userId: string;
-  title: string;
+  userId!: string;
+  title!: string;
   data: any;
   template?: string;
 }
