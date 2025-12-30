@@ -10,7 +10,7 @@ exports.CvModule = void 0;
 const common_1 = require("@nestjs/common");
 const cv_service_1 = require("./cv.service");
 const cv_controller_1 = require("./cv.controller");
-const prisma_service_1 = require("../prisma/prisma.service");
+const prisma_service_1 = require("../../prisma/prisma.service");
 const queue_module_1 = require("../queue/queue.module");
 let CvModule = class CvModule {
 };

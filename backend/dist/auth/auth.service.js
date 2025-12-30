@@ -44,7 +44,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
 const common_1 = require("@nestjs/common");
-const prisma_service_1 = require("../prisma/prisma.service");
+const prisma_service_1 = require("../../prisma/prisma.service");
 const bcrypt = __importStar(require("bcrypt"));
 const jwt = __importStar(require("jsonwebtoken"));
 let AuthService = class AuthService {
@@ -73,9 +73,7 @@ let AuthService = class AuthService {
     }
     signToken(userId, email) {
         const secret = process.env.JWT_SECRET || 'change_this_secret';
-        const expiresIn = process.env.JWT_EXPIRES_IN || '3600s';
-        // const token = jwt.sign({ sub: userId, email }, secret, { expiresIn });
-        // cast secret to Secret to satisfy TypeScript overloads
+        // const expiresIn = process.env.JWT_EXPIRES_IN || '3600s';
         const token = jwt.sign({ sub: userId, email }, secret, { expiresIn });
         return { access_token: token };
     }
