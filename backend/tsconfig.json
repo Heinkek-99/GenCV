@@ -4,7 +4,7 @@
     "target": "es2020",
     "lib": ["es2020"],
     "outDir": "dist",
-    "rootDir": "src",
+    "rootDir": ".",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -13,5 +13,6 @@
     "sourceMap": true,
     "resolveJsonModule": true
   },
+  "include": ["src/**/*","prisma/**/*"],
   "exclude": ["node_modules", "dist"]
 }
