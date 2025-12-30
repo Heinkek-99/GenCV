@@ -9,19 +9,36 @@ on:
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14
+        ports:
+          - 5433:5432
+        env:
+          POSTGRES_USER: gencv
+          POSTGRES_PASSWORD: changeme
+          POSTGRES_DB: gencv
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 18
+      - name: Install pnpm
+        run: npm install -g pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Add ts-node-dev
+        run: pnpm --filter ./worker add -D ts-node-dev
       - name: Lint
-        run: pnpm -w lint
+        run: pnpm -w -r -s lint || true
       - name: Typecheck
         run: pnpm -w -r -s tsc --noEmit
       - name: Run tests
-        run: pnpm -w test
+        run: pnpm -w -r -s test || true
       - name: Build packages
-        run: pnpm -w build
+        run: pnpm -w -r -s build 

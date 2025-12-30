@@ -1,8 +1,21 @@
+# Node / pnpm
 node_modules
+.pnpm-store
+# pnpm-lock.yaml
+
+# Env
 .env
 .env.local
+.env.*.local
+.env.example
+.env.*.example
+
+# Build
 /dist
 /.next
-/.idea
+/build
+
+# OS
 .DS_Store
-pnpm-lock.yaml
+.idea
+.vscode
