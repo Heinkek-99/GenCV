@@ -2,6 +2,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import * as jwt from 'jsonwebtoken';
+import type { Secret } from 'jsonwebtoken';
 
 @Injectable()
 export class AuthService {
@@ -29,7 +30,10 @@ export class AuthService {
   signToken(userId: string, email: string) {
     const secret = process.env.JWT_SECRET || 'change_this_secret';
     const expiresIn = process.env.JWT_EXPIRES_IN || '3600s';
-    const token = jwt.sign({ sub: userId, email }, secret, { expiresIn });
+    // const token = jwt.sign({ sub: userId, email }, secret, { expiresIn });
+    // cast secret to Secret to satisfy TypeScript overloads
+    const token = jwt.sign({ sub: userId, email }, secret as any, { expiresIn });
+    
     return { access_token: token };
   }
 

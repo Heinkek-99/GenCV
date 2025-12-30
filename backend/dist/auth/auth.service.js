@@ -74,6 +74,8 @@ let AuthService = class AuthService {
     signToken(userId, email) {
         const secret = process.env.JWT_SECRET || 'change_this_secret';
         const expiresIn = process.env.JWT_EXPIRES_IN || '3600s';
+        // const token = jwt.sign({ sub: userId, email }, secret, { expiresIn });
+        // cast secret to Secret to satisfy TypeScript overloads
         const token = jwt.sign({ sub: userId, email }, secret, { expiresIn });
         return { access_token: token };
     }

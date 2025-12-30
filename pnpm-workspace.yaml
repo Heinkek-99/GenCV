@@ -1,4 +1,13 @@
 packages:
-  - 'frontend'
-  - 'backend'
-  - 'worker'
+  - frontend
+  - backend
+  - worker
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/client'
+  - '@prisma/engines'
+  - aws-sdk
+  - bcrypt
+  - msgpackr-extract
+  - prisma

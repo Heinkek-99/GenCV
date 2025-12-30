@@ -11,7 +11,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-var _a;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CvController = void 0;
 const common_1 = require("@nestjs/common");
@@ -82,6 +81,6 @@ __decorate([
 ], CvController.prototype, "delete", null);
 exports.CvController = CvController = __decorate([
     (0, common_1.Controller)('cv'),
-    __metadata("design:paramtypes", [cv_service_1.CvService, typeof (_a = typeof queue_service_1.QueueService !== "undefined" && queue_service_1.QueueService) === "function" ? _a : Object])
+    __metadata("design:paramtypes", [cv_service_1.CvService, queue_service_1.QueueService])
 ], CvController);
 //# sourceMappingURL=cv.controller.js.map
