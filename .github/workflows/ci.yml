@@ -28,13 +28,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 18
+      - name: Install pnpm
+        run: npm install -g pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Lint
-        run: pnpm -w -r -s pnpm lint || true
+        run: pnpm -w -r -s lint || true
       - name: Typecheck
         run: pnpm -w -r -s tsc --noEmit
       - name: Run tests
-        run: pnpm -w -r -s pnpm test || true
+        run: pnpm -w -r -s test || true
       - name: Build packages
-        run: pnpm -w -r -s pnpm build 
+        run: pnpm -w -r -s build 
