@@ -12,12 +12,13 @@ const cv_service_1 = require("./cv.service");
 const cv_controller_1 = require("./cv.controller");
 const prisma_service_1 = require("../../prisma/prisma.service");
 const queue_module_1 = require("../queue/queue.module");
+const auth_module_1 = require("../auth/auth.module");
 let CvModule = class CvModule {
 };
 exports.CvModule = CvModule;
 exports.CvModule = CvModule = __decorate([
     (0, common_1.Module)({
-        imports: [queue_module_1.QueueModule],
+        imports: [queue_module_1.QueueModule, auth_module_1.AuthModule],
         providers: [cv_service_1.CvService, prisma_service_1.PrismaService],
         controllers: [cv_controller_1.CvController]
     })

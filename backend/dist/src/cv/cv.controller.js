@@ -16,20 +16,24 @@ exports.CvController = void 0;
 const common_1 = require("@nestjs/common");
 const cv_service_1 = require("./cv.service");
 const queue_service_1 = require("../queue/queue.service");
-class CreateCvDto {
-}
+const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const current_user_decorator_1 = require("../auth/current-user.decorator");
+const create_cv_dto_1 = require("./dto/create-cv.dto");
+const update_cv_dto_1 = require("./dto/update-cv.dto");
 let CvController = class CvController {
     constructor(svc, queue) {
         this.svc = svc;
         this.queue = queue;
     }
-    async create(dto) {
-        const cv = await this.svc.create(dto.userId, dto.title, dto.data, dto.template);
+    async create(user, dto) {
+        const userId = user?.sub || user?.sub;
+        const cv = await this.svc.create(userId, dto.title, dto.data, dto.template);
         // enqueue PDF generation job (async)
         await this.queue.enqueuePdfGeneration(cv.id);
         return cv;
     }
-    async list(userId) {
+    async listMine(user) {
+        const userId = user?.sub;
         return this.svc.findAllByUser(userId);
     }
     async get(id) {
@@ -45,18 +49,20 @@ let CvController = class CvController {
 exports.CvController = CvController;
 __decorate([
     (0, common_1.Post)(),
-    __param(0, (0, common_1.Body)()),
+    (0, common_1.UsePipes)(new common_1.ValidationPipe({ whitelist: true })),
+    __param(0, (0, current_user_decorator_1.CurrentUser)()),
+    __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [CreateCvDto]),
+    __metadata("design:paramtypes", [Object, create_cv_dto_1.CreateCvDto]),
     __metadata("design:returntype", Promise)
 ], CvController.prototype, "create", null);
 __decorate([
-    (0, common_1.Get)('user/:userId'),
-    __param(0, (0, common_1.Param)('userId')),
+    (0, common_1.Get)('me'),
+    __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
-], CvController.prototype, "list", null);
+], CvController.prototype, "listMine", null);
 __decorate([
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id')),
@@ -66,10 +72,11 @@ __decorate([
 ], CvController.prototype, "get", null);
 __decorate([
     (0, common_1.Patch)(':id'),
+    (0, common_1.UsePipes)(new common_1.ValidationPipe({ whitelist: true })),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [String, update_cv_dto_1.UpdateCvDto]),
     __metadata("design:returntype", Promise)
 ], CvController.prototype, "update", null);
 __decorate([
@@ -81,6 +88,7 @@ __decorate([
 ], CvController.prototype, "delete", null);
 exports.CvController = CvController = __decorate([
     (0, common_1.Controller)('cv'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     __metadata("design:paramtypes", [cv_service_1.CvService, queue_service_1.QueueService])
 ], CvController);
 //# sourceMappingURL=cv.controller.js.map
