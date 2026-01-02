@@ -36,6 +36,12 @@ jobs:
         run: pnpm --filter ./worker add -D ts-node-dev
       - name: Lint
         run: pnpm -w -r -s lint || true
+      - name: Generate Prisma client
+        working-directory: backend
+        run: pnpm prisma:generate -- --schema=./prisma/schema.prisma
+      - name: Build backend
+        working-directory: backend
+        run: pnpm build
       - name: Typecheck
         run: pnpm -w -r -s tsc --noEmit
       - name: Run tests

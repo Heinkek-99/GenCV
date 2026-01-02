@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { CvModule } from './cv/cv.module';
 import { QueueModule } from './queue/queue.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -12,7 +13,8 @@ import { QueueModule } from './queue/queue.module';
     AuthModule,
     UsersModule,
     CvModule,
-    QueueModule
+    QueueModule,
+    HealthModule
   ],
   providers: [PrismaService]
 })
